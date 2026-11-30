@@ -26,11 +26,6 @@
       flex-shrink: 0;
       z-index: 10;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
     .brand h1 {
       font-size: 1.15rem;
       font-weight: 600;
@@ -41,18 +36,6 @@
       color: #8b949e;
       font-weight: 400;
     }
-    .actions a {
-      color: #58a6ff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .actions a:hover {
-      background: #21262d;
-    }
     #book-container {
       flex: 1;
       position: relative;
@@ -61,9 +44,6 @@
     #book {
       width: 100%;
       height: 100%;
-    }
-    /* PDFlipbook theming */
-    #book {
       --fb-bg: #0f1419;
       --fb-paper: #ffffff;
       --fb-control-bg: rgba(22, 27, 34, 0.85);
@@ -101,9 +81,6 @@
       <h1>MLPS Catalog 2026</h1>
       <span>Mongolian Landscape Photographers Society</span>
     </div>
-    <div class="actions">
-      <a href="MLPS_Catalog_2026.pdf" download>Download PDF</a>
-    </div>
   </header>
 
   <div id="book-container">
@@ -116,15 +93,11 @@
 
   <script src="pdflipbook.js"></script>
   <script>
-    // Hide loading spinner once the book is ready
     const bookEl = document.getElementById('book');
     const loadingEl = document.getElementById('loading');
-    
     bookEl.addEventListener('ready', () => {
       setTimeout(() => loadingEl.classList.add('hide'), 300);
     });
-    
-    // Fallback if event doesn't fire
     setTimeout(() => loadingEl.classList.add('hide'), 8000);
   </script>
 </body>
